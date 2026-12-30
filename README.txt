@@ -1,4 +1,4 @@
-Happy 4th Monthsary, Wifey 💙 — website
+Happy 4th Monthsary, Wifey 💗 — website
 ========================================
 
 HOW TO OPEN
