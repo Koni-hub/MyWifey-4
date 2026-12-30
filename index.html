@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Rose Blush — Happy 4th Monthsary, Wifey</title>
+    <meta
+      name="description"
+      content="A soft rose-blush letter for my wifey on our 4th monthsary — four months of us, and you still light up my whole sky."
+    />
+    <meta name="theme-color" content="#f0a1b3" />
+
+    <!-- link preview (iMessage, Messenger, Discord, X, etc.) -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Rose Blush — Happy 4th Monthsary, Wifey"
+    />
+    <meta
+      property="og:description"
+      content="A soft rose-blush letter for my wifey, Yana, on our 4th monthsary — from Koni."
+    />
+    <meta
+      property="og:image"
+      content="https://koni-hub.github.io/MyWifey-4/preview.png"
+    />
+    <meta property="og:url" content="https://koni-hub.github.io/MyWifey-4/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff6f91'/%3E%3Cstop offset='1' stop-color='%23e8446b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='%23ffe4ec'/%3E%3Cpath d='M50 78C30 64 20 52 20 40c0-9 7-16 16-16 6 0 11 3 14 8 3-5 8-8 14-8 9 0 16 7 16 16 0 12-10 24-30 38z' fill='url(%23g)'/%3E%3Cpath d='M78 22l2.2 6.3 6.3 2.2-6.3 2.2L78 39l-2.2-6.3-6.3-2.2 6.3-2.2z' fill='%23e6a15e'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ============ AMBIENT LAYERS ============ -->
+    <div class="sky-bg" aria-hidden="true">
+      <i class="sky-bg__band sky-bg__band--1"></i>
+      <i class="sky-bg__band sky-bg__band--2"></i>
+      <i class="sky-bg__band sky-bg__band--3"></i>
+    </div>
+    <canvas id="starfield" class="starfield" aria-hidden="true"></canvas>
+    <canvas id="snow" class="snow" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+    <div class="blossom-field" aria-hidden="true">
+      <i class="blossom blossom--1"></i>
+      <i class="blossom blossom--2"></i>
+      <i class="blossom blossom--3"></i>
+      <i class="blossom blossom--4"></i>
+      <i class="blossom blossom--5"></i>
+      <i class="blossom blossom--6"></i>
+      <i class="blossom blossom--7"></i>
+    </div>
+    <div class="scroll-progress" aria-hidden="true">
+      <span id="progressBar"></span>
+    </div>
+
+    <!-- ============ INTRO — ENTER THE AURORA ============ -->
+    <section class="intro" id="intro">
+      <div class="aurora aurora--intro" aria-hidden="true">
+        <i
+          style="
+            --rot: -14deg;
+            --skew: -12deg;
+            --dur: 16s;
+            --delay: -1s;
+            --op: 0.72;
+          "
+        ></i>
+        <i
+          style="
+            --rot: -6deg;
+            --skew: -9deg;
+            --dur: 20s;
+            --delay: -5s;
+            --op: 0.68;
+          "
+        ></i>
+        <i
+          style="--rot: 8deg; --skew: 8deg; --dur: 18s; --delay: -8s; --op: 0.6"
+        ></i>
+        <i
+          style="
+            --rot: 16deg;
+            --skew: 12deg;
+            --dur: 22s;
+            --delay: -3s;
+            --op: 0.46;
+          "
+        ></i>
+        <i
+          style="
+            --rot: 2deg;
+            --skew: -4deg;
+            --dur: 26s;
+            --delay: -10s;
+            --op: 0.34;
+          "
+        ></i>
+      </div>
+
+      <div class="intro__inner">
+        <div
+          class="intro__orb"
+          id="introOrb"
+          role="button"
+          tabindex="0"
+          aria-label="Open the letter"
+        >
+          <span class="intro__orb-halo" aria-hidden="true"></span>
+          <span class="intro__orb-ring" aria-hidden="true"></span>
+          <span class="intro__orb-core" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 2.5l2.1 6.4 6.4 2.1-6.4 2.1L12 19.5l-2.1-6.4L3.5 11l6.4-2.1L12 2.5z"
+                fill="currentColor"
+              />
+              <path
+                d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"
+                fill="currentColor"
+                opacity="0.8"
+              />
+            </svg>
+          </span>
+        </div>
+
+        <h1 class="intro__hint">
+          <span class="intro__hint-line">Four months, Wifey ko</span>
+          <span class="intro__hint-sub"
+            >may bukas na langit ako para sa'yo…</span
+          >
+        </h1>
+
+        <button class="btn btn--aurora intro__btn" id="openBtn" type="button">
+          <span>Halika, Wifey Ko</span>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <path
+              d="M5 12h14M13 6l6 6-6 6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <span class="intro__credit">KONI &amp; YANA · CHAPTER 04</span>
+      <span class="intro__date">05 JANUARY 2027</span>
+    </section>
+
+    <!-- ============ TOP BAR ============ -->
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Koni and Yana — back to top">
+        <span class="brand__mono" aria-hidden="true">K<i>♥</i>Y</span>
+        <span class="brand__text">
+          <strong>Koni &amp; Yana</strong>
+          <small>Rose Blush · 4th</small>
+        </span>
+      </a>
+
+      <button
+        class="player"
+        id="musicBtn"
+        type="button"
+        aria-label="Play our song"
+        aria-pressed="false"
+      >
+        <span class="player__disc" aria-hidden="true"><i></i></span>
+        <span class="player__meta">
+          <span class="player__title" id="musicTitle">Shining Stars</span>
+          <span class="player__artist" id="musicArtist">Rafael Krux</span>
+        </span>
+        <span class="player__bars" aria-hidden="true"
+          ><i></i><i></i><i></i><i></i
+        ></span>
+      </button>
+    </header>
+
+    <main>
+      <!-- ============ HERO ============ -->
+      <section class="hero" id="top">
+        <div class="aurora aurora--hero" aria-hidden="true">
+          <i
+            style="
+              --rot: -14deg;
+              --skew: -12deg;
+              --dur: 17s;
+              --delay: -1s;
+              --op: 0.7;
+            "
+          ></i>
+          <i
+            style="
+              --rot: -6deg;
+              --skew: -9deg;
+              --dur: 21s;
+              --delay: -6s;
+              --op: 0.66;
+            "
+          ></i>
+          <i
+            style="
+              --rot: 8deg;
+              --skew: 8deg;
+              --dur: 19s;
+              --delay: -9s;
+              --op: 0.58;
+            "
+          ></i>
+          <i
+            style="
+              --rot: 16deg;
+              --skew: 12deg;
+              --dur: 23s;
+              --delay: -4s;
+              --op: 0.44;
+            "
+          ></i>
+          <i
+            style="
+              --rot: 2deg;
+              --skew: -4deg;
+              --dur: 27s;
+              --delay: -11s;
+              --op: 0.32;
+            "
+          ></i>
+        </div>
+        <div class="hero__moon" aria-hidden="true"></div>
+
+        <div class="hero__inner">
+          <div class="hero__copy">
+            <p class="eyebrow reveal">05 December 2026 — 05 January 2027</p>
+            <h1 class="hero__title reveal">
+              <span class="hero__over">Celebrating</span>
+              <span class="hero__big">Four</span>
+              <span class="hero__script">months of us,</span>
+              <span class="hero__italic"
+                >and my sky still <em>dances for you</em></span
+              >
+            </h1>
+            <p class="hero__lede reveal">
+              Four months down, and you still light up my whole world. Thank you
+              for the late-night calls, the quiet “ingat ka” messages, and every
+              ordinary day you turn into something worth remembering.
+            </p>
+            <div class="hero__actions reveal">
+              <a class="btn btn--aurora" href="#story">
+                <span>Enter our sky</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 12h14M13 6l6 6-6 6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+              <a class="btn btn--ghost" href="#letter">Read the letter</a>
+            </div>
+            <div
+              class="hero__meta reveal"
+              aria-label="Chapter four, Koni and Yana, under one sky"
+            >
+              <span>Chapter 04</span>
+              <span>Koni &amp; Yana</span>
+              <span>Under one sky</span>
+            </div>
+          </div>
+
+          <div class="hero__visual reveal">
+            <figure class="hero-card hero-card--main">
+              <img
+                src="assets/third35.png"
+                alt="Koni and Yana sa beach, nakatingin sa buwan"
+              />
+              <figcaption>ikaw at ako, sa ilalim ng iisang langit</figcaption>
+            </figure>
+            <figure class="hero-card hero-card--side">
+              <img
+                src="assets/third16.png"
+                alt="Star-gazing sa boardwalk, tayo lang dalawa"
+              />
+              <figcaption>tayo lang dalawa</figcaption>
+            </figure>
+            <div class="hero__badge" aria-hidden="true">
+              <span>4</span>
+              <small>months<br />&amp; counting</small>
+            </div>
+          </div>
+        </div>
+
+        <a class="scroll-hint" href="#story" aria-label="Scroll to our story">
+          <span class="scroll-hint__line"></span>
+          <span>scroll</span>
+        </a>
+      </section>
+
+      <!-- ============ STORY — OUR FAVORITE FRAME ============ -->
+      <section class="section story" id="story">
+        <div class="story__grid">
+          <figure class="story-frame reveal">
+            <span class="story-frame__glow" aria-hidden="true"></span>
+            <div class="story-frame__print">
+              <div
+                class="story-frame__grid"
+                aria-label="Koni and Yana spelling LOVE with their hands"
+              >
+                <button
+                  type="button"
+                  class="story-frame__tile"
+                  aria-label="Enlarge the L photo"
+                >
+                  <img
+                    src="assets/love-l.jpg"
+                    alt="L — making the letter L with hand, Koni and Yana on video call"
+                  />
+                </button>
+                <button
+                  type="button"
+                  class="story-frame__tile"
+                  aria-label="Enlarge the O photo"
+                >
+                  <img
+                    src="assets/love-o.jpg"
+                    alt="O — making the letter O with hand, Koni and Yana on video call"
+                  />
+                </button>
+                <button
+                  type="button"
+                  class="story-frame__tile"
+                  aria-label="Enlarge the V photo"
+                >
+                  <img
+                    src="assets/love-v.jpg"
+                    alt="V — making the letter V with hand, Koni and Yana on video call"
+                  />
+                </button>
+                <button
+                  type="button"
+                  class="story-frame__tile"
+                  aria-label="Enlarge the E photo"
+                >
+                  <img
+                    src="assets/love-e.jpg"
+                    alt="E — making the letter E with hand, Koni and Yana on video call"
+                  />
+                </button>
+              </div>
+            </div>
+            <figcaption class="story-frame__cap">
+              <span>Our favorite frame · Nº 04</span>
+              <em>two halves, one heart</em>
+            </figcaption>
+            <span class="story-frame__tag" aria-hidden="true">K ♥ Y</span>
+          </figure>
+
+          <div class="story__copy reveal">
+            <p class="eyebrow">Our favorite frame</p>
+            <h2 class="display">Two halves,<br /><em>one whole sky.</em></h2>
+            <p class="story__text">
+              If our first month was the kilig, the second was the choosing, and
+              the third was the learning — this fourth one feels like light:
+              quiet, steady, and glowing even on the coldest nights.
+            </p>
+            <p class="story__note">— the frame I keep coming back to</p>
+            <div class="story__pillars" aria-label="Our four months so far">
+              <span>01 · Kilig</span>
+              <span>02 · Choosing</span>
+              <span>03 · Understanding</span>
+              <span class="is-on">04 · Light</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ NUMBERS ============ -->
+      <section class="section numbers" id="numbers">
+        <div class="section__head reveal">
+          <p class="eyebrow eyebrow--center">The time between</p>
+          <h2 class="display">Every second, <em>still counting.</em></h2>
+        </div>
+
+        <div class="odometer reveal">
+          <div class="odometer__line" aria-hidden="true"></div>
+          <div class="stat">
+            <span class="stat__orb"
+              ><span class="stat__num" data-unit="days">0</span></span
+            >
+            <span class="stat__label">days</span>
+          </div>
+          <div class="stat">
+            <span class="stat__orb"
+              ><span class="stat__num" data-unit="hours">0</span></span
+            >
+            <span class="stat__label">hours</span>
+          </div>
+          <div class="stat">
+            <span class="stat__orb"
+              ><span class="stat__num" data-unit="minutes">0</span></span
+            >
+            <span class="stat__label">minutes</span>
+          </div>
+          <div class="stat">
+            <span class="stat__orb"
+              ><span class="stat__num" data-unit="seconds">0</span></span
+            >
+            <span class="stat__label">seconds</span>
+          </div>
+        </div>
+
+        <p class="numbers__since reveal">since 5 September 2026 · 11:34 PM</p>
+      </section>
+
+      <!-- ============ MONTH FOUR TRAIL ============ -->
+      <section class="section trail-section" id="fourth">
+        <div class="section__head section__head--row reveal">
+          <div>
+            <p class="eyebrow">New memories</p>
+            <h2 class="display">
+              Into month four,<br /><em>under dancing lights.</em>
+            </h2>
+            <p class="section__sub">
+              favorite frames we're carrying into our next chapter
+            </p>
+          </div>
+          <div class="trail__nav">
+            <button
+              class="trail__arrow"
+              id="trailPrev"
+              type="button"
+              aria-label="Previous frames"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+              >
+                <path
+                  d="M15 5l-7 7 7 7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <button
+              class="trail__arrow"
+              id="trailNext"
+              type="button"
+              aria-label="Next frames"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+              >
+                <path
+                  d="M9 5l7 7-7 7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="trail"
+          id="trailTrack"
+          tabindex="0"
+          aria-label="Month four polaroid trail, scroll sideways"
+        >
+          <!-- built from CONFIG.fourthPhotos in js/script.js -->
+        </div>
+
+        <p class="trail__hint reveal">
+          drag, swipe, or use the arrows to follow the trail · tap a frame to
+          enlarge
+        </p>
+      </section>
+
+      <!-- ============ ARCHIVE ============ -->
+      <section class="section archive" id="archive">
+        <div class="section__head reveal">
+          <p class="eyebrow eyebrow--center">The archive</p>
+          <h2 class="display">Every frame <em>we've kept.</em></h2>
+          <p class="section__sub">
+            every chapter before this one, in one constellation — tap a month to
+            filter
+          </p>
+        </div>
+
+        <div
+          class="archive__filters reveal"
+          role="tablist"
+          aria-label="Filter archive by month"
+        >
+          <button
+            class="chip is-active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-filter="all"
+          >
+            All <span data-count>76</span>
+          </button>
+          <button
+            class="chip"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-filter="1"
+          >
+            Month 1 <span data-count>17</span>
+          </button>
+          <button
+            class="chip"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-filter="2"
+          >
+            Month 2 <span data-count>20</span>
+          </button>
+          <button
+            class="chip"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-filter="3"
+          >
+            Month 3 <span data-count>39</span>
+          </button>
+        </div>
+
+        <div class="archive__grid" id="archiveGrid">
+          <!-- built from CONFIG.photos in js/script.js -->
+        </div>
+      </section>
+
+      <!-- ============ REASONS ============ -->
+      <section class="section reasons" id="reasons">
+        <div class="section__head reveal">
+          <p class="eyebrow eyebrow--center">Still my favorite</p>
+          <h2 class="display">Six lights in <em>my sky.</em></h2>
+          <p class="section__sub">four months in, and the list keeps glowing</p>
+        </div>
+
+        <div class="reasons__grid">
+          <article class="reason reveal">
+            <span class="reason__num">01</span>
+            <span class="reason__star" aria-hidden="true">✦</span>
+            <h3>Your “ingat ka”</h3>
+            <p>
+              Simple lang, pero bawat “ingat ka” at “kumain ka na ba” mo feels
+              like a warm jacket on the coldest night.
+            </p>
+          </article>
+          <article class="reason reveal">
+            <span class="reason__num">02</span>
+            <span class="reason__star" aria-hidden="true">✦</span>
+            <h3>Our late-night calls</h3>
+            <p>
+              Kahit antok ka na at pagod, nandiyan ka pa rin — at 'yon ang
+              paborito kong paraan ng pagpapaalam sa araw.
+            </p>
+          </article>
+          <article class="reason reveal">
+            <span class="reason__num">03</span>
+            <span class="reason__star" aria-hidden="true">✦</span>
+            <h3>Your patience with me</h3>
+            <p>
+              You stay through my busy days, my sungit moments, and my silences
+              — tapos pipiliin mo pa rin akong intindihin.
+            </p>
+          </article>
+          <article class="reason reveal">
+            <span class="reason__num">04</span>
+            <span class="reason__star" aria-hidden="true">✦</span>
+            <h3>Your laugh</h3>
+            <p>
+              Yung tawa mo kapag may kalokohan ako — I'd replay it a thousand
+              times kung kaya ko lang.
+            </p>
+          </article>
+          <article class="reason reveal">
+            <span class="reason__num">05</span>
+            <span class="reason__star" aria-hidden="true">✦</span>
+            <h3>How you make ordinary days glow</h3>
+            <p>
+              Kahit simpleng drawing session, Roblox date, o random na
+              kuwentuhan, nagiging espesyal kapag kasama ka.
+            </p>
+          </article>
+          <article class="reason reveal">
+            <span class="reason__num">06</span>
+            <span class="reason__star" aria-hidden="true">✦</span>
+            <h3>Just you, Yana</h3>
+            <p>
+              Four months in, and I'm still amazed na ikaw ang pinili ko — at
+              pinili mo rin ako. Ikaw pa rin, lagi.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ LETTERS ============ -->
+      <section class="section letters" id="letter">
+        <div class="section__head reveal">
+          <p class="eyebrow eyebrow--center">A letter for you</p>
+          <h2 class="display">Read it <em>slowly</em>, okay?</h2>
+          <p class="letters__aside">
+            Apat na buwan, isang malaking “thank you,” at isang buong pusong
+            para sa'yo.
+          </p>
+        </div>
+
+        <!-- Letter 1 — short and sweet -->
+        <article class="letter reveal">
+          <span class="letter__aurora" aria-hidden="true"></span>
+          <header class="letter__top">
+            <p class="letter__date">Happy 4th Monthsary</p>
+            <span class="letter__seal" aria-hidden="true">04</span>
+          </header>
+
+          <p class="letter__greeting">Wifey ko! 💗</p>
+
+          <p>
+            Happy 4th monthsary sa atin, mahal! Apat na buwan na mula noong
+            <b>September 5, 11:34 PM</b> — ang bilis, no? Parang kailan lang
+            noong nagsisimula pa lang tayo, at ngayon heto tayo, mas malalim at
+            mas totoo na ang pagmamahalan.
+          </p>
+
+          <p>
+            Kung ang unang buwan natin ay <b>kilig</b>, ang pangalawa ay
+            <b>pagpili</b> sa isa't isa, at ang pangatlo ay <b>pag-unawa</b> —
+            ang ikaapat na buwan na ito ay tungkol sa <b>liwanag</b>. Yung
+            tipong kahit gaano kadilim o kalamig ang gabi, may isang bagay na
+            patuloy na kumikinang.
+          </p>
+
+          <p>
+            Salamat sa bawat “ingat ka,” sa bawat “kumain ka na ba,” sa mga
+            tawag kahit antok na antok ka na, at sa mga gabing tahimik lang tayo
+            pero ramdam ko pa rin na nandiyan ka. Salamat kasi kahit may mga
+            araw na hindi tayo magkasundo, pinipili mo pa ring manatili at
+            ayusin tayo.
+          </p>
+
+          <p>
+            Gaya ng aurora na sumasayaw sa pinakamalamig na langit, ipinaalala
+            mo sa'kin na may kagandahang dumarating pagkatapos ng mahabang gabi.
+            Ikaw 'yon para sa'kin, Yana. Ikaw ang liwanag ko sa bawat gabi, at
+            ang paborito kong kulay sa araw-araw.
+          </p>
+
+          <p>
+            I love you so much, wifey ko. Here's to more months of dancing
+            skies, late-night calls, at pagpili sa'yo — again and again. 🌌
+          </p>
+
+          <p class="letter__signoff">
+            I love you always,
+            <br /><span class="letter__signature">— Hubby 🥰</span>
+          </p>
+        </article>
+
+        <!-- Letter 2 — the deeper one, behind the button -->
+        <div class="letter__more reveal">
+          <button
+            class="btn btn--ghost"
+            id="deepLetterBtn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="deepLetter"
+          >
+            <span class="letter__more-label">Read the deeper one</span>
+            <svg
+              class="letter__more-arrow"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              aria-hidden="true"
+            >
+              <path
+                d="M6 9l6 6 6-6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <article class="letter letter--deep" id="deepLetter" hidden>
+          <span class="letter__aurora" aria-hidden="true"></span>
+          <header class="letter__top">
+            <p class="letter__date">
+              Four Months, and You Still Light Up My Sky
+            </p>
+            <span class="letter__seal" aria-hidden="true">04</span>
+          </header>
+
+          <p class="letter__greeting">Wifey ko,</p>
+
+          <p>
+            Four months. Apat na buwan na mula noong September 5, 11:34 PM, at
+            heto tayo ngayon — mas matatag, mas kilala ang isa't isa, at mas
+            marunong nang magmahal. Hindi ko alam kung namamalayan mo, pero
+            tuwing sumusulat ako ng mga ganito, parang bumabalik ako sa mga
+            unang araw natin: yung mga unang chat, yung mga unang tawag, at yung
+            kilig na hindi ko pa rin maipaliwanag hanggang ngayon.
+          </p>
+
+          <p>
+            Kung naaalala mo pa, iba-iba ang tema ng bawat maliit na site na
+            ginawa ko para sa'yo. Yung una, para sa simula. Tapos naging
+            midnight cinema tayo — gabi, bituin, at pelikula. Tapos golden hour
+            — yung mainit na liwanag ng pagtatapos ng araw. At ngayon, para sa
+            ikaapat na buwan natin, gusto kong maging ang <b>rose blush</b> —
+            yung malambot na liwanag na dumarating pagkatapos ng mahabang gabi.
+          </p>
+
+          <p>
+            Bakit aurora? Kasi rare siyang makita, at hindi siya lumalabas sa
+            magandang panahon. Ang aurora ay sumasayaw lang sa
+            <b>pinakamadilim at pinakamalamig na langit</b>. At sa tingin ko,
+            ganun din ang pagmamahalan natin. Hindi lang siya yung kilig sa mga
+            masasayang araw. Nakikita rin siya sa mga gabing hindi tayo
+            magkasundo, sa mga araw na pagod tayo, at sa mga sandaling kailangan
+            nating pumili na intindihin ang isa't isa kahit mahirap. Doon siya
+            pinakamaliwanag.
+          </p>
+
+          <p>
+            Sa buwang ito, naramdaman ko muli kung gaano ka kalambot at kalakas
+            at the same time. Yung pag-aalala mo sa'kin, yung pagtatanong mo
+            kung kumain na ako, yung pagpupuyat mo kahit alam kong antok ka na —
+            mga maliit na bagay na para sa iba ay ordinaryo lang, pero para
+            sa'kin ay parang ilaw na nagpapaliwanag ng buong araw ko. At yung
+            mga tawag natin, kahit tahimik lang, kahit walang masyadong
+            pinag-uusapan, sapat na. Sapat ka.
+          </p>
+
+          <p>
+            Hindi ko rin itatanggi na may mga pagkakataon pa rin na hindi tayo
+            magkasundo. May mga tampuhan, may mga misunderstanding, may mga
+            sandaling pareho tayong hindi alam kung paano sasabihin ang
+            nararamdaman. Pero this month showed me something important: hindi
+            ibig sabihin na nagkakaproblema tayo ay nawawala na ang
+            pagmamahalan. Sometimes, the lights flicker. Hindi ibig sabihin na
+            patay na. Kailangan lang nating parehong mag-ingat sa isa't isa at
+            huwag hayaang mawala ang liwanag.
+          </p>
+
+          <p>
+            I'm still learning, Yana. Marami pa rin akong dapat i-improve — sa
+            paraan ng pagsasalita ko, sa patience ko, sa pag-intindi ko sa'yo.
+            But I want you to know that I'm not tired of learning you. I want to
+            keep discovering the new parts of you, yung mga version mo na
+            lalabas pa lang. Ikaw pa rin ang pinili ko, at ikaw pa rin ang
+            pipiliin ko araw-araw.
+          </p>
+
+          <p>
+            Salamat sa lahat ng pagtitiwala mo sa'kin. Salamat kasi hindi ka
+            nagsasawang intindihin ako, kahit minsan mahirap akong intindihin.
+            Salamat sa mga “I love you,” sa mga good morning at good night, sa
+            mga random na kuwento, at sa mga gabing sabay tayong naantok sa
+            tawag. Salamat kasi nandiyan ka — hindi lang sa masasayang araw,
+            kundi pati sa mga tahimik at mabibigat na araw.
+          </p>
+
+          <p>
+            Bagong taon na rin, at pumasok tayo sa 2027 na magkasama. Hindi ko
+            alam kung ano ang ihahain ng bagong taon — may mga plano pa tayong
+            hindi pa natin alam, may mga pangarap pa tayong hindi pa natin
+            nasisimulan, at tiyak may mga pagsubok pa tayong haharapin. Pero
+            alam ko ang isang bagay: <b>gusto ko itong salubungin kasama ka</b>.
+            I want to keep building this little world with you, isang buwan at
+            isang alaala at a time.
+          </p>
+
+          <p class="letter__quote">
+            "Some people chase the northern lights their whole lives. I found
+            mine in a girl who says 'ingat ka' and stays even when things get
+            hard."
+          </p>
+
+          <p>
+            Mahal, hindi ko kayang pangakuan na magiging madali ang lahat. Hindi
+            rin ako magpapanggap na perpekto ako o perpekto tayo. Pero
+            ipinapangako ko na lagi akong magiging tapat sa'yo, na lagi akong
+            makikinig, at na lagi akong pipili sa atin — lalo na sa mga araw na
+            mahirap piliin. I promise to keep being your safe place, your home,
+            and your biggest fan.
+          </p>
+
+          <p>
+            Happy 4th monthsary, Yana. Apat na buwan pa lang, pero parang ang
+            tagal na rin nating magkasama — in a good way. Four months down, and
+            my sky still dances for you. Here's to our 5th, our 6th, and every
+            month after, hangga't gusto mo pa akong kasama. 🌌💗
+          </p>
+
+          <p class="letter__signoff">
+            Mahal na mahal kita,
+            <br /><span class="letter__signature">— Your Hubby, Koni 🥰</span>
+          </p>
+
+          <p class="letter__ps">
+            P.S. Laging eatwell at sleepwell, ha? Huwag masyadong magpuyat,
+            uminom ng tubig, at huwag kalimutang alagaan ang sarili mo. At kapag
+            may mabigat kang nararamdaman, huwag kang magdadalawang-isip na
+            sabihin sa'kin — I may not always have the perfect words, but I'll
+            always make time to listen. I love you, wifey. 💗✨
+          </p>
+        </article>
+      </section>
+
+      <!-- ============ CLOSING ============ -->
+      <section class="closing" id="closing">
+        <div class="aurora aurora--closing" aria-hidden="true">
+          <i
+            style="
+              --rot: -14deg;
+              --skew: -12deg;
+              --dur: 17s;
+              --delay: -1s;
+              --op: 0.6;
+            "
+          ></i>
+          <i
+            style="
+              --rot: -6deg;
+              --skew: -9deg;
+              --dur: 21s;
+              --delay: -5s;
+              --op: 0.55;
+            "
+          ></i>
+          <i
+            style="
+              --rot: 8deg;
+              --skew: 8deg;
+              --dur: 19s;
+              --delay: -8s;
+              --op: 0.5;
+            "
+          ></i>
+          <i
+            style="
+              --rot: 16deg;
+              --skew: 12deg;
+              --dur: 23s;
+              --delay: -3s;
+              --op: 0.4;
+            "
+          ></i>
+          <i
+            style="
+              --rot: 2deg;
+              --skew: -4deg;
+              --dur: 26s;
+              --delay: -10s;
+              --op: 0.3;
+            "
+          ></i>
+        </div>
+
+        <div class="closing__inner">
+          <div class="closing__copy">
+            <p class="eyebrow eyebrow--light reveal">Next chapter</p>
+            <h2 class="display closing__title reveal">
+              See you on our <em>5th</em>…
+            </h2>
+            <p class="closing__note reveal">
+              and the 6th, and the 7th, and every blush-pink sky after that.
+            </p>
+            <p class="closing__sign reveal">— Koni <span>♥</span> Yana</p>
+          </div>
+
+          <div class="closing__orb reveal">
+            <span class="closing__orb-halo" aria-hidden="true"></span>
+            <span class="closing__orb-ring" aria-hidden="true"></span>
+            <div class="closing__orb-core">
+              <span class="closing__orb-kicker">with all my heart</span>
+              <button
+                class="btn btn--aurora closing__btn"
+                id="heartBurstBtn"
+                type="button"
+              >
+                Send starlight
+              </button>
+              <span class="closing__orb-note">for our next chapter</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        <span class="footer__mono" aria-hidden="true">K<i>♥</i>Y</span>
+        <p>Made with love, just for you &nbsp;·&nbsp; Happy 4th Monthsary</p>
+        <span class="footer__date">05 · 01 · 2027</span>
+      </div>
+    </footer>
+
+    <!-- ============ CHAPTER RAIL (desktop) ============ -->
+    <nav class="rail" id="rail" aria-label="Chapters">
+      <a class="rail__link" href="#top" data-section="top">
+        <span class="rail__label">Home</span>
+        <span class="rail__num" aria-hidden="true">01</span>
+      </a>
+      <a class="rail__link" href="#story" data-section="story">
+        <span class="rail__label">Story</span>
+        <span class="rail__num" aria-hidden="true">02</span>
+      </a>
+      <a class="rail__link" href="#numbers" data-section="numbers">
+        <span class="rail__label">Time</span>
+        <span class="rail__num" aria-hidden="true">03</span>
+      </a>
+      <a class="rail__link" href="#fourth" data-section="fourth">
+        <span class="rail__label">Frames</span>
+        <span class="rail__num" aria-hidden="true">04</span>
+      </a>
+      <a class="rail__link" href="#archive" data-section="archive">
+        <span class="rail__label">Archive</span>
+        <span class="rail__num" aria-hidden="true">05</span>
+      </a>
+      <a class="rail__link" href="#reasons" data-section="reasons">
+        <span class="rail__label">Reasons</span>
+        <span class="rail__num" aria-hidden="true">06</span>
+      </a>
+      <a class="rail__link" href="#letter" data-section="letter">
+        <span class="rail__label">Letter</span>
+        <span class="rail__num" aria-hidden="true">07</span>
+      </a>
+      <a class="rail__link" href="#closing" data-section="closing">
+        <span class="rail__label">Closing</span>
+        <span class="rail__num" aria-hidden="true">08</span>
+      </a>
+    </nav>
+
+    <!-- ============ MOBILE DOCK ============ -->
+    <nav class="dock" id="dock" aria-label="Sections">
+      <a class="dock__link" href="#top" data-section="top">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path d="M3.5 10.5 12 3.5l8.5 7" />
+          <path d="M5.5 9.5V20.5h13V9.5" />
+        </svg>
+        <span>Home</span>
+      </a>
+      <a class="dock__link" href="#story" data-section="story">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3z"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>Story</span>
+      </a>
+      <a class="dock__link" href="#numbers" data-section="numbers">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="8.5" />
+          <path
+            d="M12 7.5V12l3 2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>Time</span>
+      </a>
+      <a class="dock__link" href="#fourth" data-section="fourth">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <rect x="3" y="4.5" width="18" height="15" rx="2.5" />
+          <circle cx="8.5" cy="9.5" r="1.4" />
+          <path
+            d="m4 17 5-4.5 3.5 3 3-2.5L20 17"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>Frames</span>
+      </a>
+      <a class="dock__link" href="#archive" data-section="archive">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <rect x="3" y="3" width="7.5" height="7.5" rx="1.2" />
+          <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.2" />
+          <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.2" />
+          <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.2" />
+        </svg>
+        <span>Archive</span>
+      </a>
+      <a class="dock__link" href="#reasons" data-section="reasons">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 20.2c-4.6-2.8-7.8-5.5-7.8-9.2a3.9 3.9 0 0 1 7.8-1.1 3.9 3.9 0 0 1 7.8 1.1c0 3.7-3.2 6.4-7.8 9.2z"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>Reasons</span>
+      </a>
+      <a class="dock__link" href="#letter" data-section="letter">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="m3.5 7 8.5 6 8.5-6" />
+        </svg>
+        <span>Letter</span>
+      </a>
+      <a class="dock__link" href="#closing" data-section="closing">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path
+            d="M20.5 3.5 3.8 10.2l6.3 2.4 2.4 6.3 8-15.4z"
+            stroke-linejoin="round"
+          />
+          <path d="M10.1 12.6 20.5 3.5" stroke-linecap="round" />
+        </svg>
+        <span>Closing</span>
+      </a>
+    </nav>
+
+    <!-- ============ LIGHTBOX ============ -->
+    <div class="lightbox" id="lightbox" hidden>
+      <button
+        class="lightbox__close"
+        id="lightboxClose"
+        type="button"
+        aria-label="Close"
+      >
+        &times;
+      </button>
+      <button
+        class="lightbox__nav lightbox__nav--prev"
+        id="lightboxPrev"
+        type="button"
+        aria-label="Previous photo"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.4"
+          aria-hidden="true"
+        >
+          <path
+            d="M15 5l-7 7 7 7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+      <figure class="lightbox__figure">
+        <img class="lightbox__img" id="lightboxImg" src="" alt="" />
+        <figcaption class="lightbox__caption" id="lightboxCaption"></figcaption>
+        <p class="lightbox__count" id="lightboxCount"></p>
+      </figure>
+      <button
+        class="lightbox__nav lightbox__nav--next"
+        id="lightboxNext"
+        type="button"
+        aria-label="Next photo"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.4"
+          aria-hidden="true"
+        >
+          <path
+            d="M9 5l7 7-7 7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Our song: replace assets/music.mp3, then set the title/artist in CONFIG.music (js/script.js) -->
+    <audio id="bgMusic" loop preload="auto" src="assets/music.mp3"></audio>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
